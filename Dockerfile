@@ -7,7 +7,7 @@ RUN apk add --no-cache git
 ENV GOTOOLCHAIN=auto CGO_ENABLED=0
 
 # Versions here are bumped automatically by .github/workflows/update.yml
-ARG TS_VERSION="v1.104.7"
+ARG TS_VERSION="v1.106.3"
 RUN git -c advice.detachedHead=false clone --depth 1 --branch "$TS_VERSION" \
       https://github.com/tailscale/tailscale.git /src
 WORKDIR /src
@@ -25,7 +25,7 @@ RUN TAGS="$(go run ./cmd/featuretags --min --add="$TS_FEATURES")" \
 
 FROM alpine:3.24.4
 
-ARG TOR_VERSION="0.4.9.17-r0"
+ARG TOR_VERSION="0.4.9.18-r0"
 RUN apk add --no-cache "tor=$TOR_VERSION" iptables ip6tables
 
 COPY --from=build /out/tailscaled /usr/local/bin/tailscaled
